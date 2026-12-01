@@ -31,11 +31,15 @@ Asterisk checks for updates when it opens and installs them with one click. Ever
 
 - **Accounts** — sign-ins, passwords and any fields you want, with a search box and a strong password generator.
 - **2FA codes** — paste a setup key and Asterisk shows the 6-digit codes, offline.
+- **Security check-up** — the Security tab finds leaked, reused, weak and old passwords. It works offline: the leaked check uses a list of the 100,000 passwords seen most often in data breaches, built into the app in scrambled form.
+- **Password history** — an account keeps the passwords it had before, so a change a website didn't accept can be undone.
 - **Documents** — keep recovery codes, scans, PDFs and photos (up to 20 MB each) in the same encrypted vault.
 - **USB stick** — Settings can erase a stick and install a self-contained copy of Asterisk plus your vault and documents on it. It stays up to date whenever the stick is plugged in, and the stick's app works on any computer with a browser, with no internet and nothing written to that computer.
 - **Emergency sheet** — every account on paper or as a PDF, for the day no screen works. Asks for your master password first.
-- **Backups** — an encrypted backup file you can restore on another computer with your master password.
+- **Backups** — an encrypted backup file you can restore on another computer with your master password. The Security tab reminds you when your last one is over 30 days old.
 - **Languages** — English, French, Portuguese, German and Spanish, following your computer.
+
+![The Security tab](screenshots/security.png)
 
 ![Settings](screenshots/settings.png)
 
@@ -46,11 +50,14 @@ Asterisk checks for updates when it opens and installs them with one click. Ever
 - The vault is encrypted with **AES-256-GCM**. The key is never stored; it is derived from your master password with **Argon2id** (or PBKDF2 with 2,000,000 rounds on macOS Catalina, which can't run Argon2 fast enough).
 - The master password is the only key. **It cannot be recovered or reset.** Write it down and keep it somewhere safe.
 - The app only connects to the internet to check for updates and account icons, both signed with the same key. Switch off *Check for updates automatically* in Settings and it never connects at all. The USB stick app never connects.
-- Wrong master passwords make the next try wait longer; the clipboard is wiped shortly after you copy a password; the vault locks itself when you're away.
+- Wrong master passwords make the next try wait longer; the clipboard is wiped shortly after you copy a password (and kept out of the Windows clipboard history); the vault locks itself when you're away, when the computer sleeps and when your USB stick is unplugged.
+- The window is hidden from screenshots, screen recording and screen sharing.
+- At start, Asterisk checks that its own program file hasn't been changed, and warns you before you type your master password if it has.
+- Optional extras on the Security tab: **Stronger lock** (each guess of the master password costs four times the memory), **Protected typing** (other apps can't read the master password while you type it), a **Panic key** that locks and hides Asterisk from any app, and **Show passwords only while held**.
 
 Nothing is completely safe. Asterisk can't protect you from a computer that already has a virus, from a weak or shared master password, or from an emergency sheet left lying around.
 
-Light theme, and ten colour themes to choose from:
+Light and dark, twelve colour themes and four special themes (Hacker, Deep space, Gold vault, Rainbow):
 
 ![Light theme](screenshots/light.png)
 
