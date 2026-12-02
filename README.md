@@ -22,6 +22,15 @@ Asterisk is a free app made by one person, so it isn't signed with a paid Apple 
 
 Asterisk checks for updates when it opens and installs them with one click. Every update is signed, so the app only accepts real ones.
 
+### Checking your download (optional)
+
+Each release lists the fingerprint (SHA-256) of its installers in the `SHA256SUMS` files. To make sure your download is exactly the file that was built, compare:
+
+- **Windows:** `certutil -hashfile Asterisk_x.x.x_x64-setup.exe SHA256`
+- **Mac:** `shasum -a 256 Asterisk_x.x.x_universal.dmg`
+
+Updates from inside Asterisk are checked automatically: each one is signed, and Asterisk refuses an update that doesn't match.
+
 ## What it does
 
 | | |
@@ -53,7 +62,9 @@ Asterisk checks for updates when it opens and installs them with one click. Ever
 - Wrong master passwords make the next try wait longer; the clipboard is wiped shortly after you copy a password (and kept out of the Windows clipboard history); the vault locks itself when you're away, when the computer sleeps and when your USB stick is unplugged.
 - The window is hidden from screenshots, screen recording and screen sharing.
 - At start, Asterisk checks that its own program file hasn't been changed, and warns you before you type your master password if it has.
-- Optional extras on the Security tab: **Stronger lock** (each guess of the master password costs four times the memory), **Protected typing** (other apps can't read the master password while you type it), a **Panic key** that locks and hides Asterisk from any app, and **Show passwords only while held**.
+- Optional extras on the Security tab: a **Key file on a USB stick** (unlocking then needs your master password and a small file on the stick), **Stronger lock** (each guess of the master password costs four times the memory), **Protected typing** (other apps can't read the master password while you type it), a **Panic key** that locks and hides Asterisk from any app, and **Show passwords only while held**.
+
+- Every version is tested automatically before it is built: vaults made by older versions must still open, wrong passwords must be refused, and backups must restore.
 
 Nothing is completely safe. Asterisk can't protect you from a computer that already has a virus, from a weak or shared master password, or from an emergency sheet left lying around.
 
