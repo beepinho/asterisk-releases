@@ -1,0 +1,2307 @@
+/* Page-specific pieces. Shared design tokens and components live in styles.css. */
+
+.root {
+  height: 100%;
+}
+
+/* Mac: the window has no title bar, so the top strip is draggable */
+.titlebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 28px;
+  z-index: 5;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-aside {
+  margin-left: auto;
+  font-family: var(--font-body);
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.section-link {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-body);
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--atext);
+  padding: 2px 6px;
+  border-radius: 8px;
+}
+.section-link:hover { background: var(--atint); }
+
+.link-btn {
+  color: var(--atext);
+  font-weight: 650;
+  padding: 6px 10px;
+  border-radius: 10px;
+  max-width: 340px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.link-btn:hover { background: var(--atint); }
+
+.setting .sub {
+  font-size: 12.5px;
+  color: var(--muted);
+  font-weight: 500;
+  margin-top: 1px;
+}
+
+/* ---------- sidebar extras ---------- */
+
+:root.mac-app .sidebar { padding-top: 46px; } /* room for the Mac window buttons, which sit inside the sidebar */
+:root.mac-app .brand > * { pointer-events: none; }
+
+
+.new-btn {
+  margin: 0 0 4px;
+}
+
+.focus-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 16px;
+  background: var(--atint);
+  color: var(--atext);
+  font-weight: 700;
+  font-size: 14px;
+  width: 100%;
+}
+.focus-pill .time {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Update ready: a tinted pill at the bottom of the sidebar */
+.update-pill {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 22px;
+  background: var(--atint-strong);
+  color: var(--atext);
+  font-weight: 750;
+  font-size: 14px;
+  width: 100%;
+  margin-bottom: 6px;
+  transition: transform 0.12s;
+}
+.update-pill:active { transform: scale(0.97); }
+.update-pill[disabled] { cursor: default; }
+.update-pill .bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--agrad);
+  transition: width 0.2s;
+}
+
+/* ---------- Today ---------- */
+
+.week-card .card-head {
+  margin-bottom: 8px;
+}
+
+.week-label {
+  flex: 1;
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: 16px;
+  padding: 4px;
+  border-radius: 10px;
+}
+.week-label:hover { color: var(--atext); }
+
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.week .day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 0 8px;
+  border-radius: 18px;
+  transition: background 0.15s, transform 0.15s;
+}
+.week .day:hover { background: var(--input); }
+.week .day:active { transform: scale(0.95); }
+
+.week .wd {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: capitalize;
+}
+.week .num {
+  font-family: var(--font-title);
+  font-size: 20px;
+  font-weight: 800;
+}
+.week .mark {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--atext);
+}
+.week .day.today .num { color: var(--atext); }
+.week .day.on {
+  background: var(--agrad-d);
+  color: var(--on-accent);
+  box-shadow: 0 6px 18px var(--atint-strong);
+}
+.week .day.on .wd,
+.week .day.on .num { color: var(--on-accent); }
+.week .day.on .mark { background: var(--on-accent); }
+
+.up-next-inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.up-next[style*="pointer"]:hover,
+.clickable-card:hover {
+  transform: translateY(-1px);
+}
+.clickable-card { cursor: pointer; transition: transform 0.2s; }
+.up-next { transition: transform 0.2s; }
+
+.up-title {
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Weather, like Apple's widget: sky colors, white text */
+.weather {
+  border-radius: var(--r-xl);
+  padding: 20px 22px;
+  color: #fff;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+.weather::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+}
+.w-place {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  font-size: 15px;
+}
+.w-temp {
+  font-family: var(--font-title);
+  font-size: 58px;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -2px;
+}
+.w-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+  margin-top: 6px;
+  opacity: 0.95;
+}
+
+.mini-ring {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: conic-gradient(var(--a2) calc((1 - var(--p)) * 360deg), var(--track) 0);
+  -webkit-mask: radial-gradient(circle, transparent 9px, #000 10px);
+  mask: radial-gradient(circle, transparent 9px, #000 10px);
+  flex: none;
+}
+
+/* habits: bubbles that fill from the bottom */
+.habits {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 14px 8px;
+}
+.habit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.habit .bubble {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--input);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 2px solid transparent;
+  transition: transform 0.15s, border-color 0.2s;
+}
+.habit:hover .bubble { transform: scale(1.03); }
+.habit:active .bubble { transform: scale(0.96); }
+.habit.done .bubble { border-color: var(--atext); }
+.habit .fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--agrad-d);
+  transition: height 0.35s ease;
+}
+.habit .h-name {
+  font-size: 13px;
+  font-weight: 650;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.habit .h-count {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* ---------- Calendar ---------- */
+
+.cal-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+.month-grid.head {
+  margin-bottom: 4px;
+}
+.month-grid.head span {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 4px 0;
+  text-transform: capitalize;
+}
+
+.cell {
+  min-height: 92px;
+  border-radius: 14px;
+  padding: 6px 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: stretch;
+  text-align: left;
+  transition: background 0.15s;
+  min-width: 0;
+}
+.cell:hover { background: var(--input); }
+.cell .n {
+  align-self: flex-start;
+  min-width: 26px;
+  height: 26px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 0 5px;
+}
+.cell.out { opacity: 0.38; }
+.cell.today .n { color: var(--atext); font-weight: 850; }
+.cell.on { background: var(--atint); }
+.cell.on .n {
+  background: var(--agrad-d);
+  color: var(--on-accent);
+}
+.cell .pill {
+  font-size: 11.5px;
+  font-weight: 650;
+  line-height: 1.35;
+  padding: 1px 6px;
+  border-radius: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: var(--c-soft);
+  color: var(--c);
+  background: color-mix(in srgb, var(--c) 18%, transparent);
+  color: color-mix(in srgb, var(--c) 70%, var(--text));
+}
+.cell .more {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 600;
+  padding-left: 6px;
+}
+
+.add-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 8px 14px;
+  border-radius: var(--r-lg);
+  font-weight: 700;
+  font-size: 14px;
+  transition: transform 0.15s;
+}
+.tile:hover { transform: translateY(-2px); }
+.tile:active { transform: scale(0.97); }
+
+.year {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+}
+.mini-month { padding: 14px 14px 12px; }
+.mini-title {
+  font-family: var(--font-title);
+  font-weight: 850;
+  font-size: 17px;
+  margin: 0 0 8px 4px;
+  text-transform: capitalize;
+}
+.mini-title:hover { color: var(--atext); }
+.mini-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  text-align: center;
+  font-size: 12px;
+}
+.mini-grid span { font-weight: 700; padding-bottom: 2px; }
+.mini-grid button {
+  width: 28px;
+  height: 28px;
+  justify-self: center;
+  border-radius: 50%;
+  font-weight: 600;
+  position: relative;
+}
+.mini-grid button:hover { background: var(--input); }
+.mini-grid button.busy::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 3px;
+  height: 3px;
+  margin-left: -1.5px;
+  border-radius: 50%;
+  background: var(--atext);
+}
+.mini-grid button.today {
+  background: var(--agrad-d);
+  color: var(--on-accent);
+  font-weight: 800;
+}
+.mini-grid button.today::after { background: var(--on-accent); }
+
+/* ---------- Tasks ---------- */
+
+.two-pane {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 26px;
+  align-items: start;
+}
+
+.smart-tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.smart-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px 12px;
+  border-radius: var(--r-lg);
+  text-align: left;
+  transition: transform 0.15s;
+}
+.smart-tile:hover { transform: translateY(-1px); }
+.smart-tile { position: relative; }
+/* The count sits in the tile's top-right corner (placed directly, so every engine lines it up the same) */
+.smart-tile .big {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  line-height: 32px;
+  font-family: var(--font-title);
+  font-weight: 850;
+  font-size: 24px;
+}
+.smart-tile .lbl {
+  font-weight: 700;
+  color: var(--muted);
+  font-size: 14px;
+}
+.smart-tile.on {
+  background: var(--agrad-d);
+  color: var(--on-accent);
+}
+.smart-tile.on .lbl { color: var(--on-accent); opacity: 0.85; }
+.smart-tile.on::before { opacity: 0.6; }
+
+.side-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 14px;
+  font-weight: 650;
+  text-align: left;
+}
+.side-item:hover { background: var(--input); }
+.side-item.on { background: var(--atint); }
+.side-item .grow { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.side-item .count { color: var(--muted); font-weight: 700; font-size: 14px; }
+
+.group-label {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--muted);
+  padding: 12px 12px 2px;
+  text-transform: capitalize;
+}
+.group-label.late { color: var(--danger); }
+
+.collapse {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 10px 4px;
+}
+
+/* ---------- Notes ---------- */
+
+.notes-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-bottom: 28px;
+}
+.notes-split {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 22px;
+}
+.notes-split > .stack { height: 100%; }
+
+.note-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 11px 12px;
+  border-radius: 14px;
+}
+.note-item:hover { background: var(--input); }
+.note-item.on { background: var(--atint); }
+.note-item .nt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 15px;
+}
+.note-item .nt span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.note-item .np {
+  font-size: 13px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+.note-item .nd { color: var(--text); opacity: 0.7; font-weight: 600; margin-right: 8px; }
+
+.note-pane {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 26px 22px;
+}
+.editor {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.editor-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+.note-title {
+  border: 0;
+  outline: none;
+  background: none;
+  font-family: var(--font-title);
+  font-weight: 850;
+  font-size: 28px;
+  padding: 4px 0 8px;
+  user-select: text;
+}
+.note-title::placeholder,
+.note-text::placeholder { color: var(--faint); }
+.note-text {
+  flex: 1;
+  border: 0;
+  outline: none;
+  background: none;
+  resize: none;
+  font-size: 16px;
+  line-height: 1.6;
+  user-select: text;
+}
+
+.player {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  border-radius: var(--r-lg);
+  background: var(--input);
+  margin-top: 8px;
+}
+.player .play {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--agrad-d);
+  color: var(--on-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  transition: transform 0.15s;
+}
+.player .play:active { transform: scale(0.93); }
+.scrub {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--track);
+  cursor: pointer;
+  overflow: hidden;
+}
+.scrub span {
+  display: block;
+  height: 100%;
+  background: var(--agrad);
+  border-radius: 3px;
+}
+
+.recorder {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+.rec-time {
+  font-family: var(--font-title);
+  font-size: 56px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.rec-bars {
+  height: 70px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.rec-bars i {
+  width: 5px;
+  border-radius: 3px;
+  background: var(--agrad-d);
+  transition: height 0.08s linear;
+}
+.rec-btn {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--agrad-d);
+  color: var(--on-accent);
+  box-shadow: 0 8px 26px var(--atint-strong);
+  transition: transform 0.15s;
+}
+.rec-btn:hover { transform: scale(1.04); }
+.rec-btn.on { background: #ff3b30; color: #fff; box-shadow: 0 8px 26px rgba(255, 59, 48, 0.35); }
+
+/* ---------- Settings ---------- */
+
+.settings-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  align-items: start;
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 2px 0 10px;
+}
+.swatch {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+  transition: transform 0.15s, box-shadow 0.2s;
+}
+.swatch svg { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3)); }
+.swatch:hover { transform: scale(1.08); }
+/* Selected color: a thin ring with a clear gap, drawn the same on every background */
+.swatch,
+.ring-pick { position: relative; }
+.swatch.on::after,
+.ring-pick.on::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  bottom: -5px;
+  left: -5px;
+  border-radius: 50%;
+  border: 2px solid var(--ring, var(--atext));
+  pointer-events: none;
+}
+
+.custom-preview {
+  height: 40px;
+  border-radius: 14px;
+  margin-bottom: 8px;
+}
+.hue-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 0;
+  font-weight: 600;
+  font-size: 14px;
+}
+.hue-row span { width: 110px; flex: none; }
+/* The slider: the rainbow, using the same colours the theme gets, from end to end of the knob's path.
+   The real slider lies on top, see-through. */
+.hue-rail {
+  position: relative;
+  flex: 1;
+  height: 22px;
+}
+.hue-rail .rb {
+  position: absolute;
+  top: 50%;
+  left: 7px;
+  right: 7px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 4px;
+  pointer-events: none;
+  background: linear-gradient(90deg, #F15555, #F1A355, #F1F155, #A3F155, #55F155, #55F1A3, #55F1F1, #55A3F1, #5555F1, #A355F1, #F155F1, #F155A3, #F15555);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.hue-rail input[type="range"] {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 22px;
+  margin: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  outline: none;
+  cursor: pointer;
+}
+.hue-rail input[type="range"]::-webkit-slider-runnable-track { height: 22px; background: transparent; border: 0; }
+.hue-rail input[type="range"]::-moz-range-track { height: 8px; background: transparent; border: 0; }
+.hue-rail input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--thumb-c);
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.22), 0 3px 10px rgba(0, 0, 0, 0.3);
+  cursor: grab;
+  transition: transform 0.15s ease;
+}
+.hue-rail input[type="range"]:active::-webkit-slider-thumb { cursor: grabbing; transform: scale(1.12); }
+.hue-rail input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.22), 0 0 0 5px var(--atint-strong); }
+.hue-rail input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--thumb-c);
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.22), 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+.made-by {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 10px;
+}
+
+/* ---------- Welcome ---------- */
+
+.welcome {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  overflow: auto;
+}
+.welcome-card {
+  width: min(500px, 100%);
+  border-radius: 36px;
+  padding: 22px 36px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  animation: pop 0.3s ease-out;
+}
+.welcome-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 4px;
+}
+.dots { display: flex; gap: 6px; }
+.dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 4px;
+  background: var(--track);
+  transition: width 0.25s;
+}
+.dots i.on { width: 22px; background: var(--agrad); }
+.welcome-icon {
+  width: 104px;
+  height: 104px;
+  border-radius: 24px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
+  margin: 6px 0 6px;
+}
+.wordmark.big { height: 34px; width: 264px; }
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: left;
+  width: 100%;
+  margin: 8px 0 14px;
+}
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* ---------- smaller windows ---------- */
+
+@media (max-width: 1180px) {
+  .cal-cols,
+  .settings-cols { grid-template-columns: 1fr; }
+}
+@media (max-width: 980px) {
+  .two-pane { grid-template-columns: 1fr; }
+  .notes-split { grid-template-columns: 260px minmax(0, 1fr); }
+  .cell { min-height: 70px; }
+}
+@media (max-width: 820px) {
+  .update-pill { justify-content: center; }
+  .sidebar .update-pill .label,
+  .sidebar .focus-pill .label,
+  .sidebar .focus-pill .time { display: none; }
+  .focus-pill { justify-content: center; }
+  .new-btn { padding: 0; height: 44px; }
+}
+
+:root.dark .cell .pill {
+  background: var(--c-soft-dark);
+  color: var(--c-light);
+  background: color-mix(in srgb, var(--c) 30%, transparent);
+  color: color-mix(in srgb, var(--c) 45%, white);
+}
+
+/* phone-sized windows (the online preview) */
+@media (max-width: 600px) {
+  .app { grid-template-columns: 64px 1fr; }
+  .sidebar { margin: 8px 0 8px 8px; padding: 12px 6px; border-radius: 22px; }
+  .brand { padding: 4px 0 12px; justify-content: center; }
+  .page { padding: 20px 14px 40px; }
+  .page-head { flex-wrap: wrap; }
+  .title { font-size: 30px; }
+  .two-pane,
+  .notes-split { grid-template-columns: 1fr; }
+  .notes-page { height: auto; }
+  .note-pane { min-height: 360px; }
+  .cell { min-height: 48px; padding: 4px 2px; }
+  .cell .pill { display: none; }
+  .add-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .setting { flex-wrap: wrap; }
+  .modal { padding: 16px; }
+}
+
+/* Newer browsers: year-view days fill their cell as perfect circles (older Macs use the fixed 28px above) */
+@supports (aspect-ratio: 1) {
+  .mini-grid button {
+    width: auto;
+    height: auto;
+    justify-self: stretch;
+    aspect-ratio: 1;
+  }
+}
+
+/* ---------- matching corners ----------
+   Anything inside a rounded box gets a corner that follows the box's corner:
+   inner radius = outer radius − the space between them (like Apple's designs). */
+
+.ghost-btn { border-radius: 50%; }
+
+.sidebar { border-radius: 36px; }          /* 14px inside → 22px */
+.nav-item { border-radius: 22px; }
+
+.row { border-radius: 20px; }              /* cards with 8px inside → 28 − 8 */
+.card .quick-add { border-radius: 14px; }  /* 8 + 6px inside → 28 − 14 */
+.note-item,
+.card .side-item { border-radius: 22px; }  /* 6px inside → 28 − 6 */
+
+.group .row,
+.group .side-item { border-radius: 18px; } /* groups: 22, 4px inside */
+.group .quick-add { border-radius: 16px; } /* groups: 22, 6px inside */
+
+.smart-tile { border-radius: 28px; }       /* 32px round icon, 12px inside → 16 + 12 */
+.tile { border-radius: 28px; }
+
+.modal {                                   /* buttons are 46px capsules (23) + 18px inside */
+  border-radius: 40px;
+  padding: 18px;
+}
+.modal .field,
+.modal .quick-add { border-radius: 22px; }
+
+.welcome-card {                            /* 46px capsule button (23) + 26px inside */
+  border-radius: 48px;
+  padding: 22px 26px 26px;
+}
+
+/* Custom timer length: − 25 min + */
+.chip.stepper {
+  padding: 4px;
+  gap: 2px;
+}
+.chip.stepper button {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  transition: background-color 0.15s;
+}
+.chip.stepper button:hover { background: var(--input); }
+.chip.stepper button[disabled] { opacity: 0.3; }
+.chip.stepper input {
+  width: 30px;
+  border: 0;
+  outline: none;
+  background: none;
+  font: inherit;
+  font-weight: 750;
+  color: inherit;
+  text-align: right;
+  padding: 0;
+  font-variant-numeric: tabular-nums;
+}
+.chip.stepper span { margin-right: 2px; }
+
+/* ---------- small window: icon-only sidebar ----------
+   Wide enough for the Mac window buttons, with the logo below them,
+   and every icon centered in the same rounded square. */
+@media (max-width: 820px) {
+  .app { grid-template-columns: 104px 1fr; }
+  .sidebar { padding: 18px 10px 12px; align-items: center; border-radius: 30px; }
+  :root.mac-app .sidebar { padding-top: 50px; }
+  .brand { justify-content: center; padding: 4px 0 14px; width: 100%; }
+  .new-btn,
+  .nav-item,
+  .update-pill,
+  .focus-pill {
+    width: 58px;
+    height: 48px;
+    padding: 0;
+    margin-left: auto;
+    margin-right: auto;
+    justify-content: center;
+    border-radius: 18px;
+  }
+  .new-btn { margin-bottom: 4px; }
+  .nav-item { position: relative; }
+  .nav-item svg { margin: 0; }
+  .nav-item .badge {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    margin: 0;
+    min-width: 18px;
+    height: 18px;
+    font-size: 10.5px;
+    padding: 0 5px;
+  }
+}
+
+/* ---------- Settings: clean rows like iPhone Settings ---------- */
+.settings-page .settings-cols { gap: 28px; }
+.settings-page .stack { gap: 26px; }
+
+.s-card { padding: 6px; }
+
+.s-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  padding: 10px 12px;
+  border-radius: 22px;
+  position: relative;
+}
+.s-row.tap { cursor: pointer; transition: background-color 0.15s; }
+.s-row.tap:hover { background: var(--input); }
+/* thin divider that starts after the icon, like iOS */
+.s-row + .s-row::before,
+.s-block + .s-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 47px;
+  right: 12px;
+  height: 1px;
+  background: var(--hairline);
+}
+.s-text { flex: 1; min-width: 0; }
+.s-name { font-weight: 650; font-size: 15px; }
+.s-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+.s-ctl { display: flex; align-items: center; gap: 6px; flex: none; }
+.s-value { color: var(--muted); font-weight: 600; font-size: 14.5px; }
+.s-chev { color: var(--faint); flex: none; }
+/* Security tab: the count in front of a check, a fact on the right, the accounts behind a check */
+.s-num {
+  display: inline-block; min-width: 22px; padding: 0 6px; margin-right: 7px; border-radius: 9px;
+  background: var(--input); text-align: center; font-size: 13px; line-height: 21px;
+}
+.s-num.bad { background: rgba(255, 90, 90, 0.16); color: var(--danger); }
+.s-num.warn { background: rgba(240, 170, 60, 0.18); color: #b97a12; }
+:root.dark .s-num.warn { color: #ffc260; }
+.s-fact { font-weight: 650; font-size: 14px; color: var(--muted); text-align: right; }
+.s-fact.ok { color: #23a35c; }
+:root.dark .s-fact.ok { color: #5fd38d; }
+.s-fact.bad { color: var(--danger); }
+.s-fact.warn { color: #b97a12; }
+:root.dark .s-fact.warn { color: #ffb84a; }
+.s-ctl .s-fact + .s-chev { margin-left: 8px; vertical-align: middle; }
+.s-list { max-height: 46vh; overflow-y: auto; margin: 0 -6px; }
+
+.s-row select {
+  border: 0;
+  outline: none;
+  background: var(--input);
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color-scheme: light dark;
+}
+
+.s-block { padding: 12px 12px 14px; }
+.s-block + .s-block { padding-top: 4px; }
+.s-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-weight: 650;
+  font-size: 15px;
+  margin: 2px 2px 12px;
+}
+.settings-page .swatches {
+  display: grid;
+  grid-template-columns: repeat(6, 38px); /* 11 themes and Custom */
+  justify-content: space-between;
+  gap: 12px 0;
+  padding: 0 4px;
+}
+.custom-box { margin-top: 16px; }
+
+.settings-page .made-by {
+  justify-content: center;
+  padding: 4px 0 8px;
+  text-align: left;
+}
+
+.s-icon { color: var(--atext); flex: none; margin: 0 1px; }
+.s-row.danger .s-icon { color: var(--danger); }
+
+/* Hover on a settings row: hide the thin lines above and below it, like iPhone,
+   so the highlight sits cleanly between its neighbours */
+.s-row::before { transition: opacity 0.15s; }
+.s-row.tap:hover::before,
+.s-row.tap:hover + .s-row::before { opacity: 0; }
+.s-row:focus-visible { outline-offset: -2px; border-radius: 22px; }
+
+/* ---------- Windows: Semicolon's own window buttons ---------- */
+.win-drag {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 138px;
+  height: 30px;
+  z-index: 40;
+}
+.win-controls {
+  position: fixed;
+  top: 0;
+  right: 0;
+  display: flex;
+  z-index: 60;
+}
+.win-controls button {
+  width: 46px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  transition: background-color 0.12s, color 0.12s;
+}
+.win-controls button:hover { background: var(--input); color: var(--text); }
+.win-controls button:active { background: var(--track); }
+.win-controls button.close:hover { background: #e81123; color: #fff; }
+.win-controls button.close:active { background: #f1707a; color: #fff; }
+:root.win-app .sidebar { margin-top: 30px; }      /* leave the top strip for dragging */
+/* Pages scroll below the button strip, never underneath the buttons */
+:root.win-app .main { margin-top: 30px; }
+:root.win-app .page { padding-top: 10px; }
+:root.win-app .notes-page { height: calc(100% - 0px); }
+
+/* Thin, rounded scrollbars that match the app, everywhere (instead of the gray system ones with arrows) */
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: transparent; margin: 8px 0; }
+::-webkit-scrollbar-thumb {
+  background: var(--track);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background-color: var(--faint); }
+::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+::-webkit-scrollbar-corner { background: transparent; }
+
+/* Dark mode on normal (non-Retina) screens: a softer glass edge, so the thin light line
+   doesn't look harsh. Retina screens keep the original. */
+@media (max-resolution: 1.49dppx), (-webkit-max-device-pixel-ratio: 1.49) {
+  :root.dark {
+    --rim: rgba(255, 255, 255, 0.13);
+    --rim-low: rgba(255, 255, 255, 0.03);
+  }
+}
+
+/* ---------- dropdowns in the app's own style ---------- */
+.dropdown-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px 0 14px;
+  border-radius: 12px;
+  background: var(--input);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: background-color 0.15s;
+}
+.dropdown-btn svg { color: var(--muted); transition: transform 0.2s; }
+.dropdown-btn:hover,
+.dropdown-btn.open { background: var(--track); }
+.dropdown-btn.open svg { transform: rotate(180deg); }
+
+.dropdown-menu {
+  position: fixed;
+  z-index: 90;
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 6px;
+  border-radius: 18px;
+  background: var(--glass-strong);
+  display: flex;
+  flex-direction: column;
+  animation: drop-in 0.16s ease-out;
+}
+.dropdown-menu.up { animation-name: drop-up; }
+/* like the pop-up boxes (.modal in styles.css): the glass fills in and the choices fade in, so the
+   menu never turns see-through as a whole (that switches its blur off for a moment) */
+@keyframes drop-in { from { transform: translateY(-4px) scale(0.98); background-color: transparent; box-shadow: none; -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); } }
+@keyframes drop-up { from { transform: translateY(4px) scale(0.98); background-color: transparent; box-shadow: none; -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); } }
+:where(.dropdown-menu) > *, :where(.dropdown-menu)::before { animation: fade 0.16s ease-out; }
+.dropdown-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 36px;
+  padding: 0 10px 0 12px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 14.5px;
+  text-align: left;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+.dropdown-menu button:hover { background: var(--input); }
+.dropdown-menu button.on { color: var(--atext); }
+.dropdown-menu button svg { flex: none; }
+
+/* Notes fills the window exactly, so it fades in without the small slide
+   (the slide made a scrollbar flash for a moment) */
+.notes-page { animation-name: fade; }
+
+/* Privacy and contact sheets */
+.info-list { display: flex; flex-direction: column; gap: 4px; }
+.info-item { display: flex; gap: 14px; padding: 10px 6px; align-items: flex-start; }
+.info-item .s-icon { margin-top: 1px; }
+.email-box {
+  text-align: center;
+  font-weight: 750;
+  font-size: 16px;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--input);
+  user-select: text;
+  word-break: break-all;
+}
+
+/* ---------- dark mode pop-ups: deeper and calmer ----------
+   A darker, more solid glass (the light grey wash looked flat), a dimmer backdrop,
+   and slightly softer inner boxes so the content stands out. */
+:root.dark .scrim { background: rgba(0, 0, 0, 0.45); }
+:root.dark .modal,
+:root.dark .dropdown-menu {
+  background: rgba(20, 20, 24, 0.88);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 2px 8px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+:root.dark .modal .group { background: rgba(255, 255, 255, 0.045); }
+:root.dark .modal .field,
+:root.dark .modal .quick-add { background: rgba(255, 255, 255, 0.06); }
+:root.dark .modal .chip { background: rgba(255, 255, 255, 0.07); }
+:root.dark .modal .chip.on { background: var(--atint-strong); }
+:root.dark .modal .btn-plain { background: rgba(255, 255, 255, 0.08); }
+:root.dark .modal .segment { background: rgba(255, 255, 255, 0.06); }
+:root.dark .modal .email-box { background: rgba(255, 255, 255, 0.06); }
+
+/* Welcome: theme colors in a neat grid (no lonely last row) */
+.welcome-card .swatches {
+  display: grid;
+  grid-template-columns: repeat(6, 38px);
+  justify-content: center;
+  gap: 12px 14px;
+}
+
+/* ---------- Search (Ctrl/⌘ + K) ---------- */
+.search-scrim { align-items: flex-start; padding-top: 12vh; }
+.search-box {
+  width: min(620px, calc(100vw - 40px));
+  padding: 10px;
+  gap: 0;
+  max-height: 70vh;
+  display: flex;
+  flex-direction: column;
+}
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 10px 6px 14px;
+  color: var(--atext);
+}
+.search-field input {
+  flex: 1;
+  border: 0;
+  outline: none;
+  background: none;
+  font-size: 18px;
+  font-weight: 600;
+  padding: 10px 0;
+  user-select: text;
+}
+.search-field input::placeholder { color: var(--faint); font-weight: 500; }
+.search-results {
+  overflow-y: auto;
+  border-top: 1px solid var(--hairline);
+  margin-top: 6px;
+  padding-top: 4px;
+}
+.search-group {
+  font-family: var(--font-title);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 12px 12px 6px;
+}
+.search-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 16px;
+  text-align: left;
+}
+.search-row.on { background: var(--input); }
+.search-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.search-title { font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.search-meta { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.search-hint { font-size: 13px; color: var(--faint); padding: 4px 14px 8px; }
+
+/* Number badges: the number sits exactly in the middle of its dot */
+.nav-item .badge,
+.icon-btn .dot {
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  padding-top: 1px; /* digits sit a hair high in most fonts */
+  box-sizing: border-box;
+  text-align: center;
+}
+.icon-btn .dot {
+  min-width: 20px;
+  height: 20px;
+  top: -3px;
+  right: -3px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+.s-sub { user-select: text; } /* so an error message can be copied */
+
+/* Update button: icon and text centered together */
+.update-pill { justify-content: center; }
+
+/* ---------- holidays ---------- */
+.holiday-emoji {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex: none;
+  background: rgba(48, 209, 88, 0.16);
+}
+.holiday-emoji.special { background: rgba(191, 90, 242, 0.16); }
+.overline-holiday { color: var(--muted); }
+
+/* Region list */
+.region-list {
+  max-height: 52vh;
+  overflow-y: auto;
+  margin: 0 -6px;
+  padding: 0 6px;
+}
+.region-item { padding: 11px 12px; border-radius: 14px; }
+
+
+/* ---------- games ---------- */
+.page-sub { margin: 8px 0 0; color: var(--muted); font-size: 15px; }
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0 0 6px -4px;
+  padding: 2px 6px 2px 0;
+  background: none;
+  border: 0;
+  color: var(--atext);
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: 15px;
+  cursor: pointer;
+}
+.back-link:hover { opacity: 0.8; }
+
+.break-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  border-radius: var(--r-lg);
+  background: var(--atint);
+}
+.break-banner b { font-family: var(--font-title); font-weight: 800; }
+.break-banner .muted { font-size: 13px; margin-top: 2px; }
+.break-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--agrad);
+  color: var(--on-accent);
+  flex: none;
+}
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  grid-gap: 16px;
+}
+.game-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 22px 14px 20px;
+  border: 0;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.18s ease;
+}
+.game-tile:hover { transform: translateY(-2px); }
+.game-tile:active { transform: scale(0.98); }
+.game-tile b { font-family: var(--font-title); font-weight: 800; font-size: 17px; margin-top: 14px; }
+.game-tile .muted { font-size: 13px; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.game-icon {
+  width: 84px;
+  height: 84px;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44px;
+  line-height: 1;
+  color: var(--muted);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 6px 18px rgba(0, 0, 0, 0.16);
+}
+.game-tile:not(.soon) .game-icon svg { display: block; width: 100%; height: 100%; }
+.game-tile:not(.soon) .game-icon { overflow: hidden; -webkit-mask-image: -webkit-radial-gradient(white, black); }
+.game-tile.soon {
+  cursor: default;
+  background: none;
+  border: 1.5px dashed var(--hairline);
+  border-radius: var(--r-xl);
+}
+.game-tile.soon:hover { transform: none; }
+.game-tile.soon .game-icon { background: var(--input); box-shadow: none; }
+.game-tile.soon b { color: var(--muted); }
+.game-tile.soon .muted { color: var(--faint); }
+
+/* the game and its side card */
+.game-play {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  grid-gap: 22px;
+  align-items: start;
+}
+.game-frame { padding: 20px; }
+.game-side { display: flex; flex-direction: column; gap: 14px; }
+.game-score { padding: 18px 18px 18px; }
+.gs-label { font-size: 13px; color: var(--muted); }
+.gs-big { font-family: var(--font-title); font-weight: 850; font-size: 34px; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.gs-mid { font-family: var(--font-title); font-weight: 800; font-size: 22px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.gs-moves { font-size: 13px; color: var(--muted); text-align: center; margin-bottom: 2px; }
+.gs-buttons { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.game-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 44px);
+  grid-gap: 6px;
+  justify-content: center;
+}
+.game-pad button {
+  height: 44px;
+  border: 0;
+  border-radius: 14px;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.game-pad button:active { transform: scale(0.94); }
+
+/* message on top of a board */
+.game-message {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  border-radius: inherit;
+  background: rgba(20, 16, 28, 0.5);
+  color: #fff;
+  z-index: 3;
+  animation: msg-in 0.3s ease-out;
+}
+@keyframes msg-in { from { opacity: 0; } }
+.game-message b { font-family: var(--font-title); font-weight: 850; font-size: 28px; }
+.game-message span { font-size: 14px; opacity: 0.9; margin-bottom: 8px; }
+
+/* old-phone green screen (Snake, Bricks) */
+.lcd {
+  position: relative;
+  background: #9bbc0f;
+  border-radius: 14px;
+  padding: 10px;
+  box-shadow: inset 0 0 0 1px rgba(15, 56, 15, 0.25), inset 0 0 28px rgba(15, 56, 15, 0.28);
+  color: #0f380f;
+}
+.lcd-score {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 1px;
+  padding: 0 4px 6px;
+}
+.lcd-canvas { display: block; width: 100%; border-radius: 6px; image-rendering: pixelated; }
+.lcd-message {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  border-radius: inherit;
+  background: rgba(155, 188, 15, 0.72);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  cursor: pointer;
+}
+.lcd-message b { font-size: 26px; letter-spacing: 1px; }
+.lcd-message span { font-size: 14px; font-weight: 600; }
+
+/* narrow window: side card goes under the game */
+@media (max-width: 900px) {
+  .game-play { grid-template-columns: minmax(0, 1fr); }
+  .game-side { max-width: 460px; width: 100%; margin: 0 auto; }
+}
+
+/* Sheets: no scrollbar along the rounded edge. If a small window makes a sheet a little
+   taller than the window, it still scrolls with the mouse wheel or trackpad. */
+.modal { scrollbar-width: none; -ms-overflow-style: none; }
+.modal::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+/* ===================== ASTERISK (password manager) ===================== */
+
+/* brand: text wordmark + asterisk badge (no image) */
+.app-badge {
+  width: 34px; height: 34px; border-radius: 10px; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--agrad); color: var(--on-accent);
+  font-weight: 900; font-size: 22px; line-height: 1;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 4px 12px var(--atint-strong);
+}
+.brand-name { font-family: var(--font-title); font-weight: 850; font-size: 20px; letter-spacing: -0.4px; }
+.lock-item { color: var(--muted); }
+.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+
+/* ---------- lock / unlock screen ---------- */
+.lock-screen {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px;
+}
+.lock-card {
+  width: min(400px, 100%); padding: 34px 32px 28px; text-align: center;
+  display: flex; flex-direction: column; align-items: center;
+  animation: page-in 0.35s ease-out;
+}
+.lock-logo {
+  width: 60px; height: 60px; border-radius: 18px; display: flex; align-items: center; justify-content: center;
+  background: var(--agrad); color: var(--on-accent); margin-bottom: 18px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 10px 26px var(--atint-strong);
+}
+.lock-title { font-family: var(--font-title); font-weight: 850; font-size: 26px; margin: 0 0 6px; letter-spacing: -0.5px; }
+.lock-sub { color: var(--muted); font-size: 14px; margin: 0 0 22px; line-height: 1.5; }
+.lock-card form { width: 100%; }
+.lock-error { color: var(--danger); font-size: 13px; font-weight: 600; margin: 12px 0 10px; }
+.lock-card .btn { margin-top: 16px; }
+.lock-warn {
+  display: flex; gap: 8px; align-items: flex-start; text-align: left;
+  color: var(--muted); font-size: 12px; margin: 20px 0 0; line-height: 1.5;
+}
+.lock-warn svg { flex: none; margin-top: 2px; color: var(--atext); }
+
+/* password input with eye */
+.pw-field { position: relative; }
+.pw-field input {
+  width: 100%; height: 50px; border: 0; background: var(--input);
+  border-radius: var(--r-md); padding: 0 44px 0 16px; font-size: 16px; color: var(--text);
+  font-family: ui-monospace, Menlo, Consolas, monospace; letter-spacing: 1px;
+}
+.pw-field input:focus { outline: none; box-shadow: 0 0 0 2px var(--atint-strong); }
+/* Caps Lock (main.tsx): the Mac's own marker is hidden, a line under the box says it instead */
+.pw-field input::-webkit-caps-lock-indicator { display: none !important; visibility: hidden; }
+:root.caps .pw-field:focus-within::after {
+  content: var(--caps-text, "Caps Lock is on"); display: block; margin-top: 8px;
+  text-align: center; font-size: 12.5px; font-weight: 600; color: var(--muted);
+}
+.pw-eye {
+  position: absolute; right: 8px; top: 8px; /* the middle of the 50px box (not of the field: a line can sit under the box) */ width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center; border: 0; background: none; color: var(--muted); cursor: pointer; border-radius: 50%;
+}
+.pw-eye:hover { color: var(--text); background: var(--input); }
+
+/* strength meter */
+.pw-strength { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.pw-bars { display: flex; gap: 5px; flex: 1; }
+.pw-bars span { flex: 1; height: 5px; border-radius: 999px; background: var(--input); transition: background .2s; }
+.pw-bars span.on.s1 { background: #ff453a; }
+.pw-bars span.on.s2 { background: #ff9f0a; }
+.pw-bars span.on.s3 { background: #30d158; }
+.pw-bars span.on.s4 { background: #30d158; }
+.pw-bars.tiny span { height: 3px; }
+.pw-bars.big span { height: 7px; }
+.pw-strength-label { font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+/* ---------- vault search ---------- */
+.vault-search {
+  display: flex; align-items: center; gap: 10px; padding: 0 14px; height: 48px; margin-bottom: 20px;
+  background: var(--input); border-radius: var(--r-md); color: var(--muted);
+}
+.vault-search.inset { margin-bottom: 14px; }
+.vault-search input { flex: 1; border: 0; background: none; font-size: 15px; color: var(--text); outline: none; }
+.vault-search button { border: 0; background: none; color: var(--muted); cursor: pointer; display: flex; padding: 4px; }
+
+/* ---------- accounts grid ---------- */
+.vault-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.account-tile {
+  display: flex; align-items: center; gap: 12px; padding: 14px; border: 0; cursor: pointer; text-align: left;
+  color: var(--text); font: inherit; position: relative; transition: transform .16s ease;
+}
+.account-tile:hover { transform: translateY(-2px); }
+.account-text { min-width: 0; flex: 1; }
+.account-text b { display: block; font-family: var(--font-title); font-weight: 800; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.account-text span { display: block; font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.account-fav { color: var(--atext); position: absolute; top: 12px; right: 12px; }
+
+.pf-badge { display: flex; align-items: center; justify-content: center; color: #fff; font-family: var(--font-title); font-weight: 800; flex: none; box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 3px 8px rgba(0,0,0,.14); }
+
+.vault-empty { padding: 40px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.vault-empty b { font-family: var(--font-title); font-weight: 800; font-size: 18px; margin-top: 6px; }
+.vault-empty span { color: var(--muted); font-size: 14px; max-width: 34ch; }
+.vault-empty .btn { margin-top: 10px; }
+
+/* ---------- platform picker ---------- */
+.platform-list { max-height: 54vh; overflow-y: auto; margin: 0 -6px; padding: 0 6px; display: flex; flex-direction: column; gap: 2px; }
+.platform-row { display: flex; align-items: center; gap: 12px; padding: 9px 10px; border: 0; background: none; border-radius: 14px; cursor: pointer; color: var(--text); font: inherit; font-weight: 650; font-size: 15px; text-align: left; }
+.platform-row:hover { background: var(--input); }
+
+/* ---------- entry detail ---------- */
+.entry-head { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; }
+.entry-name { font-family: var(--font-title); font-weight: 850; font-size: 20px; }
+.entry-plat { color: var(--muted); font-size: 13px; }
+.fav-btn { border: 0; background: none; cursor: pointer; color: var(--atext); padding: 6px; display: flex; }
+.fields { display: flex; flex-direction: column; gap: 2px; margin: 6px 0 4px; }
+.field-row { padding: 10px 2px; border-bottom: 1px solid var(--hairline); }
+.field-row:last-child { border-bottom: 0; }
+.field-label { font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+.field-line { display: flex; align-items: center; gap: 6px; }
+.field-value { flex: 1; font-size: 15px; word-break: break-all; }
+.field-value.mono { font-family: ui-monospace, Menlo, Consolas, monospace; letter-spacing: .5px; }
+/* previous passwords, folded under the password they belonged to */
+.hist { margin-top: 6px; }
+.hist-head {
+  display: flex; align-items: center; gap: 6px; padding: 2px 0; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: 12px; color: var(--muted);
+}
+.hist-head:hover { color: var(--text); }
+.hist-head svg { transition: transform 0.15s; }
+.hist-head.open svg { transform: rotate(180deg); }
+.hist-line { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+.hist-line .grow { flex: 1; min-width: 0; }
+.hist-when { font-size: 12px; color: var(--muted); margin-top: 1px; }
+.field-row.notes .field-value { color: var(--text); white-space: pre-line; font-size: 14px; }
+.icon-mini { border: 0; background: var(--input); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--muted); cursor: pointer; flex: none; font-size: 16px; }
+.icon-mini:hover { color: var(--text); }
+.icon-mini.danger:hover { color: var(--danger); }
+.entry-actions { display: flex; gap: 10px; margin-top: 16px; }
+
+/* ---------- entry editor ---------- */
+.name-input { flex: 1; border: 0; border-bottom: 2px solid var(--hairline); background: none; font-family: var(--font-title); font-weight: 800; font-size: 18px; color: var(--text); padding: 4px 0; outline: none; }
+.name-input:focus { border-color: var(--atext); }
+.edit-fields { display: flex; flex-direction: column; gap: 14px; margin: 18px 0; }
+.edit-field { display: flex; flex-direction: column; gap: 6px; }
+.ef-label { border: 0; background: none; font-size: 12px; color: var(--muted); font-weight: 600; padding: 0 2px; outline: none; }
+.ef-value { display: flex; align-items: center; gap: 6px; background: var(--input); border-radius: var(--r-md); padding: 5px 7px 5px 16px; }
+.ef-value input { flex: 1; border: 0; background: none; font-size: 15px; color: var(--text); outline: none; height: 34px; font-family: ui-monospace, Menlo, Consolas, monospace; }
+.ef-secret { align-self: flex-start; border: 0; background: none; color: var(--atext); font-size: 11px; font-weight: 700; cursor: pointer; padding: 0 2px; }
+.add-field { display: flex; align-items: center; gap: 6px; border: 1.5px dashed var(--hairline); background: none; color: var(--muted); border-radius: var(--r-md); padding: 10px; cursor: pointer; font: inherit; font-weight: 600; font-size: 14px; justify-content: center; }
+.add-field:hover { color: var(--text); border-color: var(--atext); }
+.edit-notes { margin-bottom: 16px; }
+.edit-notes textarea { width: 100%; border: 0; background: var(--input); border-radius: var(--r-md); padding: 13px 16px; font: inherit; font-size: 14px; color: var(--text); resize: vertical; outline: none; margin-top: 4px; }
+
+/* ---------- generator ---------- */
+.gen-card { padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.gen-output { font-size: 24px; letter-spacing: 1px; word-break: break-all; text-align: center; min-height: 32px; }
+.gen-buttons { display: flex; gap: 10px; }
+.gen-opts { padding: 18px 20px; margin-top: 16px; display: flex; flex-direction: column; gap: 14px; }
+.gen-length .top { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 15px; font-weight: 650; }
+.gen-toggle { display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 650; }
+
+/* generator slider in the app's accent */
+.gen-length input[type=range], .gen-opts input[type=range] {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 999px;
+  background: var(--input); outline: none; cursor: pointer;
+}
+.gen-length input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--agrad); box-shadow: 0 2px 6px var(--atint-strong), inset 0 1px 0 rgba(255,255,255,.4); border: 0;
+}
+.gen-length input[type=range]::-moz-range-thumb {
+  width: 20px; height: 20px; border-radius: 50%; background: var(--a2); border: 0;
+}
+
+/* ---------- custom icon picker (editor) ---------- */
+.icon-pick { position: relative; border: 0; background: none; padding: 0; cursor: pointer; flex: none; border-radius: 15px; }
+.icon-pick-edit {
+  position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--agrad); color: var(--on-accent); display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,.2);
+}
+
+/* ---------- portable (USB) ---------- */
+.pick-buttons { width: 100%; display: flex; flex-direction: column; gap: 10px; }
+.pick-buttons .btn { margin-top: 0; }
+.lock-file { font-size: 12px; color: var(--muted); background: var(--input); border-radius: 999px; padding: 4px 10px; margin: -10px 0 16px; }
+
+/* the Asterisk text logo: 425 × 62 image at 15px tall (same treatment as Semicolon's) */
+.brand .wordmark { width: 103px; }
+
+/* Older Macs (Catalina) squash the items of a scrolling column instead of letting it scroll.
+   Every item in these columns keeps its own height. */
+.lock-card > *, .vault-empty > *, .platform-list > *, .fields > *, .edit-fields > *, .edit-field > *,
+.gen-card > *, .gen-opts > *, .status-off > *, .updates > *, .pick-buttons > * { flex-shrink: 0; }
+.ef-value, .field-line, .entry-head, .entry-actions, .vault-search, .platform-row, .account-tile { flex-shrink: 0; }
+.ef-value { min-height: 44px; }
+.platform-row { min-height: 52px; }
+
+/* the platform list scrolls without a bar along the rounded edge, like Semicolon's sheets */
+.platform-list { scrollbar-width: none; -ms-overflow-style: none; }
+.platform-list::-webkit-scrollbar { display: none; }
+.modal > * { flex-shrink: 0; }
+
+/* fields inside a sheet match Semicolon's sheet fields */
+.modal .ef-value, .modal .vault-search, .modal .pw-field input, .modal .edit-notes textarea, .modal .add-field { border-radius: 22px; }
+:root.dark .modal .ef-value, :root.dark .modal .vault-search, :root.dark .modal .pw-field input,
+:root.dark .modal .edit-notes textarea, :root.dark .modal .icon-mini { background: rgba(255, 255, 255, 0.06); }
+
+/* long lists scroll inside the sheet; the sheet itself stays still, so its glass rim never
+   shows up as a line across the middle */
+.edit-scroll, .modal .fields {
+  max-height: calc(100vh - 330px); overflow-y: auto; -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; -ms-overflow-style: none;
+  margin: 0 -6px; padding: 2px 6px;
+}
+.edit-scroll::-webkit-scrollbar, .modal .fields::-webkit-scrollbar { display: none; }
+.modal .fields { display: block; }
+.edit-scroll > * { flex-shrink: 0; }
+.edit-fields { margin: 4px 0 14px; }
+.add-row { display: flex; gap: 10px; margin-bottom: 18px; }
+.add-row .add-field { flex: 1; min-height: 44px; }
+.edit-notes { margin-bottom: 4px; }
+
+/* brand marks keep their full shape (older Macs squeezed them inside the badge) */
+.pf-badge { overflow: hidden; line-height: 1; }
+.pf-badge svg { display: block; flex: none; overflow: visible; }
+
+/* ---------- set up a USB stick ---------- */
+.usb-lead { margin: 0; text-align: center; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.usb-list { display: flex; flex-direction: column; min-height: 76px; }
+.usb-list > * { flex-shrink: 0; }
+.usb-list .platform-row { width: 100%; }
+.usb-ic { width: 38px; height: 38px; border-radius: 12px; flex: none; display: flex; align-items: center; justify-content: center; background: var(--atint); color: var(--atext); }
+.usb-sub { font-size: 12.5px; font-weight: 500; color: var(--muted); margin-top: 1px; }
+.usb-empty { padding: 26px 14px; text-align: center; color: var(--muted); font-size: 14px; }
+.usb-state { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 8px 0 2px; }
+.usb-state > * { flex-shrink: 0; }
+.usb-state b { font-family: var(--font-title); font-weight: 800; font-size: 18px; margin-top: 14px; }
+.usb-state p { margin: 6px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; max-width: 40ch; }
+.usb-big { width: 60px; height: 60px; border-radius: 18px; display: flex; align-items: center; justify-content: center; background: var(--atint); color: var(--atext); }
+.usb-big.ok { background: rgba(48, 209, 88, 0.16); color: #1f9d55; }
+.usb-big.bad { background: rgba(255, 69, 58, 0.14); color: var(--danger); }
+:root.dark .usb-big.ok { color: #4ade80; }
+.usb-problem { user-select: text; word-break: break-word; margin-top: 12px; padding: 6px 12px; border-radius: 999px; background: var(--input); color: var(--faint); font-size: 12px; max-width: 100%; }
+:root.dark .modal .usb-problem { background: rgba(255, 255, 255, 0.06); }
+.usb-link { align-self: center; border: 0; background: none; color: var(--muted); font: inherit; font-size: 13.5px; font-weight: 650; cursor: pointer; padding: 4px 10px; border-radius: 999px; }
+.usb-link:hover { color: var(--text); background: var(--input); }
+.usb-steps { list-style: none; margin: 0; padding: 6px; background: var(--input); border-radius: 22px; display: flex; flex-direction: column; }
+.usb-steps li { display: flex; align-items: center; gap: 13px; padding: 10px 12px; font-size: 14.5px; line-height: 1.45; }
+.usb-steps li + li { border-top: 1px solid color-mix(in srgb, var(--text) 7%, transparent); }
+/* the step number, centred in its circle. It uses Asterisk's own font (the same on every computer;
+   the system font differs between Windows and Mac and sat the digit off-centre), and where the
+   browser can, the line is trimmed to the digit's exact height so it centres by the ink itself. */
+.usb-n {
+  flex: none; width: 28px; height: 28px; border-radius: 50%; box-sizing: border-box; padding-top: 2px; /* older browsers: Nunito sits 1px high */
+  display: flex; align-items: center; justify-content: center; line-height: 1;
+  font-family: var(--font-title); font-weight: 800; font-size: 14px; background: var(--text); color: #fff;
+}
+.usb-n > b { display: block; font-weight: inherit; }
+@supports (text-box: trim-both cap alphabetic) {
+  .usb-n { padding-top: 0; }
+  .usb-n > b { text-box: trim-both cap alphabetic; }
+}
+:root.dark .usb-n { color: #000; }
+.usb-file {
+  font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; white-space: nowrap;
+  padding: 2px 7px; border-radius: 7px; background: color-mix(in srgb, var(--text) 10%, transparent);
+}
+.usb-notes { display: flex; flex-direction: column; gap: 10px; padding: 0 12px; }
+.usb-notes div { display: flex; gap: 13px; align-items: center; color: var(--muted); font-size: 13.5px; line-height: 1.3; }
+.usb-notes svg { flex: none; box-sizing: content-box; padding: 6.5px; border-radius: 50%; background: var(--input); color: var(--text); opacity: 0.85; }
+/* the stick's own icon at the top of the set-up sheet */
+.usb-stick-ic { position: relative; width: 92px; height: 92px; margin-top: 2px; }
+.usb-stick-ic img { width: 100%; height: 100%; filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.3)); }
+.usb-stick-ok {
+  position: absolute; right: 6px; bottom: 2px; width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; background: #30d158; color: #fff;
+  box-shadow: 0 0 0 4px #f2f2f7, 0 4px 10px rgba(48, 209, 88, 0.45);
+}
+:root.dark .usb-stick-ok { box-shadow: 0 0 0 4px #1c1c1e, 0 4px 10px rgba(48, 209, 88, 0.45); }
+.usb-stick-ok.bad { background: #ff3b30; box-shadow: 0 0 0 4px #f2f2f7, 0 4px 10px rgba(255, 59, 48, 0.45); }
+:root.dark .usb-stick-ok.bad { box-shadow: 0 0 0 4px #1c1c1e, 0 4px 10px rgba(255, 59, 48, 0.45); }
+:root.dark .modal .usb-steps { background: rgba(255, 255, 255, 0.06); }
+.usb-list .platform-row .grow { flex: 1; min-width: 0; text-align: left; }
+
+/* long info sheets scroll inside, like the account sheets */
+.info-scroll { max-height: calc(100vh - 250px); overflow-y: auto; scrollbar-width: none; -ms-overflow-style: none; margin: 0 -6px; padding: 0 6px; }
+.info-scroll::-webkit-scrollbar { display: none; }
+.info-list > * { flex-shrink: 0; }
+.modal .info-list { max-height: calc(100vh - 250px); overflow-y: auto; scrollbar-width: none; -ms-overflow-style: none; }
+.modal .info-list::-webkit-scrollbar { display: none; }
+
+/* name for the stick */
+.usb-name { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 650; }
+.usb-name span { flex: none; }
+.usb-name .field { flex: 1; min-width: 0; text-transform: uppercase; letter-spacing: 0.5px; padding: 11px 16px; }
+
+/* dropping a picture onto the badge */
+.icon-pick.drop { box-shadow: 0 0 0 3px var(--atint-strong); }
+
+/* waiting for a stick: one calm message, nothing else */
+.usb-wait { padding: 18px 0 14px; }
+.usb-name { margin-top: 2px; }
+
+/* password strength: short rounded pills that sit inside the width of the rounded field */
+.pw-bars span { height: 6px; border-radius: 999px; }
+.pw-bars.tiny { margin: 4px 20px 0; }
+.pw-bars.tiny span { height: 5px; }
+.lock-card .pw-strength { padding: 0 6px; }
+.modal > .pw-bars { margin: 0 20px; flex: none; }
+
+/* the last field in a scrolling sheet keeps its rounded bottom */
+.edit-scroll { padding-bottom: 6px; }
+.edit-notes textarea { display: block; }
+
+/* account sheet without a title bar: the header row carries the name, favourite and close */
+.entry-head .ghost-btn { flex: none; padding: 0; width: 34px; height: 34px; border-radius: 50%; }
+.entry-head .ghost-btn.fav-btn { color: var(--atext); align-items: center; justify-content: center; }
+.entry-head .ghost-btn + .ghost-btn { margin-left: 4px !important; }
+.modal .entry-head .entry-name { font-size: 22px; line-height: 1.2; }
+.entry-head .grow { flex: 1; min-width: 0; }
+
+/* ---------- documents ---------- */
+.doc-badge { display: flex; align-items: center; justify-content: center; flex: none; background: var(--atint); color: var(--atext); }
+.doc-name { word-break: break-word; }
+.doc-preview { display: block; width: 100%; max-height: 36vh; object-fit: contain; border-radius: 18px; background: var(--input); }
+:root.dark .modal .doc-preview { background: rgba(255, 255, 255, 0.05); }
+.doc-missing { margin: 0; text-align: center; font-size: 13px; line-height: 1.45; color: var(--danger); }
+.doc-folder { display: flex; align-items: center; width: 100%; padding: 16px 18px; margin-bottom: 16px; border: 0; cursor: pointer; text-align: left; font: inherit; color: var(--text); }
+.doc-folder > * { flex-shrink: 0; }
+.doc-folder svg { color: var(--atext); margin-right: 14px; }
+.doc-folder .grow { flex: 1; min-width: 0; }
+.doc-folder b { display: block; font-family: var(--font-title); font-weight: 800; font-size: 15px; }
+.doc-folder span span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.vault-empty.drop, .vault-grid.drop { outline: 2px dashed var(--atext); outline-offset: 6px; border-radius: var(--r-xl); }
+
+/* ---------- 2FA codes ---------- */
+.totp-code { font-size: 22px; font-weight: 700; letter-spacing: 2px; }
+/* the seconds left, centred in the round badge the same way as the USB step numbers (.usb-n) */
+.totp-left { flex: none; min-width: 32px; height: 32px; padding: 2px 8px 0; box-sizing: border-box; border-radius: 999px; display: flex; align-items: center; justify-content: center; line-height: 1; background: var(--atint); color: var(--atext); font-family: var(--font-title); font-size: 13.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.totp-left > b { display: block; font-weight: inherit; }
+@supports (text-box: trim-both cap alphabetic) {
+  .totp-left { padding-top: 0; }
+  .totp-left > b { text-box: trim-both cap alphabetic; }
+}
+.totp-left.soon { background: rgba(255, 69, 58, 0.14); color: var(--danger); }
+.totp-bad { font-size: 13.5px; color: var(--danger); word-break: normal; }
+.totp-hint { font-size: 12px; line-height: 1.4; color: var(--muted); padding: 0 6px; }
+.totp-hint.bad { color: var(--danger); }
+.add-row .add-field { padding: 10px 6px; font-size: 13.5px; }
+
+/* The short message at the bottom ("Saved"): the same blurred glass pill. A fixed box
+   centres it; the pill itself only moves up and down, and its inner spacing is a plain
+   margin, so nothing about its width or sideways position changes after it appears. */
+.toast-spot { position: fixed; left: 0; right: 0; bottom: 24px; z-index: 80; text-align: center; pointer-events: none; }
+.toast-spot .toast {
+  position: relative; left: auto; bottom: auto;
+  display: inline-flex; gap: 0; column-gap: 0;
+  transform: none;
+  white-space: nowrap;
+  animation: toast-in 0.26s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.toast-spot .toast-check { flex-shrink: 0; margin-right: 10px; }
+.toast-spot .toast.leaving { animation: toast-out 0.26s ease-in both; }
+/* the message's glass fills in (and empties out) and its words fade, instead of the whole pill
+   turning see-through, which switches its blur off for a moment (see .modal in styles.css) */
+@keyframes toast-in {
+  from { transform: translateY(10px); color: transparent; background-color: transparent; box-shadow: none; -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); }
+}
+@keyframes toast-out {
+  to { transform: translateY(8px); color: transparent; background-color: transparent; box-shadow: none; -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); }
+}
+.toast-spot .toast > *, .toast-spot .toast::before { animation: fade 0.26s ease-out both; }
+.toast-spot .toast.leaving > *, .toast-spot .toast.leaving::before { animation: fade-out 0.26s ease-in both; }
+@keyframes fade-out { to { opacity: 0; } }
+
+/* ---------- emergency sheet: everything on paper ---------- */
+.paper-root { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 45; display: flex; flex-direction: column; background: var(--bg); animation: fade 0.18s ease-out; }
+.paper-bar { flex-shrink: 0; display: flex; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--hairline); }
+.paper-bar > * { flex-shrink: 0; margin-left: 10px; }
+.paper-bar > b { margin-left: 0; font-family: var(--font-title); font-weight: 800; font-size: 16px; }
+.paper-bar .grow { flex: 1; }
+.paper-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 26px 20px 40px; }
+/* The sheet is laid out like the printed page: A4 width, the same margins and the same type
+   sizes on screen and on paper, so what you see is what comes out of the printer. */
+.paper {
+  position: relative; width: 210mm; height: 297mm; max-width: 100%; margin: 0 auto 18px; padding: 14mm 16mm 16mm; box-sizing: border-box; overflow: hidden;
+  border-radius: 6px; background: #fff; color: #000; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
+  font: 10.5pt/1.4 -apple-system, "Segoe UI", Arial, sans-serif; user-select: text; -webkit-user-select: text;
+}
+.paper h1 { font-size: 16pt; margin: 0 0 2pt; color: #000; }
+.paper-note { margin: 0 0 10pt; color: #444; font-size: 9pt; }
+.paper section { border-top: 1px solid #bbb; padding: 7pt 0 8pt; page-break-inside: avoid; break-inside: avoid; }
+.paper h2 { font-size: 11.5pt; margin: 0 0 3pt; color: #000; }
+.paper table { border-collapse: collapse; width: 100%; }
+.paper th { text-align: left; font-weight: 600; width: 36%; vertical-align: top; padding: 1pt 8pt 1pt 0; color: #444; }
+.paper td { padding: 1pt 0; word-break: break-all; white-space: pre-wrap; }
+.paper td.m { font-family: Menlo, Consolas, monospace; font-size: 10pt; letter-spacing: 0.02em; }
+.paper .paper-none { color: #777; font-style: italic; }
+.paper-foot { position: absolute; left: 0; right: 0; bottom: 6mm; text-align: center; font-size: 8.5pt; color: #777; }
+.paper-measure { position: absolute; left: -9999px; top: 0; height: auto; overflow: visible; visibility: hidden; pointer-events: none; }
+
+/* On paper the page's own padding is the margin, so it prints the same in every engine */
+@page { size: A4; margin: 0; }
+@media print {
+  html.paper-open, html.paper-open body { height: auto !important; overflow: visible !important; background: #fff !important; }
+  html.paper-open body > *:not(.paper-root) { display: none !important; }
+  html.paper-open .paper-root { position: static; display: block; background: #fff; animation: none; }
+  html.paper-open .paper-bar, html.paper-open .paper-root .scrim { display: none !important; }
+  html.paper-open .paper-scroll { overflow: visible; padding: 0; }
+  html.paper-open .paper-measure { display: none; }
+  html.paper-open .paper { width: auto; max-width: none; height: auto; min-height: 0; margin: 0; padding: 11mm 13mm 14mm; border-radius: 0; box-shadow: none; overflow: visible; page-break-after: always; break-after: page; }
+  html.paper-open .paper:last-child { page-break-after: auto; break-after: auto; }
+  html.paper-open .paper-foot { position: static; margin-top: 6mm; }
+}
+
+/* a text document, shown inside its window */
+.doc-text { margin: 0; max-height: 36vh; overflow: auto; padding: 14px 16px; border-radius: 18px; background: var(--input); font: 12.5px/1.5 Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-word; user-select: text; -webkit-user-select: text; }
+:root.dark .modal .doc-text { background: rgba(255, 255, 255, 0.05); }
+
+/* ---------- the logo in the sidebar: centred, plain, with nothing glowing behind it ----------
+   Only in the full-width sidebar; narrow windows keep the small icon-only version. */
+@media (min-width: 821px) {
+  .brand { position: relative; flex-direction: column; gap: 0; padding: 0 0 18px; }
+  .brand .brand-mark {
+    position: relative;
+    width: 58px;
+    height: 58px;
+    margin: 4px 0 14px;
+  }
+  .brand .wordmark { position: relative; margin: 0; }
+}
+
+/* The sidebar logo: the mark alone (no tile behind it), in plain white or black.
+   Small here for the narrow sidebar; the block above makes it big in the full one. */
+.brand-mark {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  background: var(--text); /* white on dark, black on light: the mark keeps one colour, like the app icon */
+  -webkit-mask: var(--mark) center / contain no-repeat;
+  mask: var(--mark) center / contain no-repeat;
+}
+
+/* Mac: the red, yellow and green window buttons sit over the top-left corner,
+   so the emergency sheet's bar starts to their right and can drag the window */
+/* (the buttons are placed at 32 px from the left and 34 px from the top: see tauri.conf.json,
+   so they span roughly 32–100 px across and are centred about 41 px down) */
+:root.mac-app .paper-bar { padding: 0 20px 0 106px; height: 82px; }
+:root.mac-app .paper-bar > b { pointer-events: none; }
+
+/* first run: "or restore from a backup" under the create button */
+.lock-or { display: flex; align-items: center; margin: 18px 0 2px; color: var(--muted); font-size: 12.5px; }
+.lock-or::before, .lock-or::after { content: ""; flex: 1; height: 1px; background: var(--hairline); }
+.lock-or span { flex-shrink: 0; padding: 0 12px; }
+
+/* small window on the first screen: the card scrolls instead of being cut off top and bottom
+   (margin:auto inside a scrolling flex box centres it when there is room, and pins it to the
+   top when there isn't; align-items would cut the top edge off) */
+.lock-screen { align-items: stretch; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }
+.lock-screen::-webkit-scrollbar { display: none; }
+.lock-screen > .lock-card { margin: auto; }
+:root.mac-app .lock-screen { padding-top: 46px; } /* keep clear of the window buttons */
+
+/* tighter welcome card */
+.lock-logo { width: 52px; height: 52px; border-radius: 16px; margin-bottom: 14px; }
+.lock-sub { margin-bottom: 18px; }
+.lock-card { padding: 30px 32px 26px; }
+.lock-or { margin: 14px 0 0; }
+.lock-warn { justify-content: center; text-align: center; margin-top: 16px; }
+
+
+/* what's new after an update */
+.whats-new { margin: 0 0 6px; padding: 0 0 0 18px; font-size: 14px; line-height: 1.5; color: var(--text); }
+.whats-new li { margin: 0 0 8px; }
+.whats-new li::marker { color: var(--atext); }
+
+/* Windows: the minimize / maximize / close buttons sit in the top 32 px strip, so the emergency
+   sheet's bar starts below them (and its top strip still drags the window) */
+:root.win-app .paper-bar { padding-top: 38px; }
+
+/* the generator fits a smaller window without a scroll bar */
+/* The Generator page only just fits a small window, so the usual 6 px slide made a scroll bar
+   flash and the page jump sideways (Windows). This page only fades in. */
+.page.gen-page { padding-bottom: 18px; animation-name: page-fade; }
+@keyframes page-fade { from { opacity: 0; } }
+.gen-page .helper { margin-bottom: 0; }
+
+/* ================= Special themes =================
+   Hacker, Deep space, Gold vault: a painted background (skin-background.tsx) and the look
+   that goes with it. The colours themselves are set in look.ts; this is the rest. */
+
+.skin { position: fixed; top: 0; right: 0; bottom: 0; left: 0; overflow: hidden; pointer-events: none; }
+.skin canvas { position: absolute; top: 0; left: 0; display: block; }
+/* After a fresh start (locking): the picture of the background as it was, under the real one
+   while that is painted and fades in. The veil a theme lays over its picture is laid over
+   this one too (--veil), so the two look the same. */
+.old-sky { display: none; }
+:root.shot .old-sky {
+  display: block; position: fixed; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none;
+  background-image: var(--veil, linear-gradient(transparent, transparent)), var(--shot, none);
+  background-size: 100% 100%; background-repeat: no-repeat;
+}
+:root.shot .glows { display: none; }
+.skin.arriving { animation: skin-arrive 0.45s ease-out both; }
+@keyframes skin-arrive { from { opacity: 0; } to { opacity: 1; } }
+:root.skinned body { background: var(--bg); }
+
+/* the tiles in Settings */
+.skin-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 1180px) { .skin-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.skin-tile {
+  position: relative; height: 78px; border: 0; border-radius: 16px; overflow: hidden; cursor: pointer;
+  background-size: cover; background-position: center;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  display: flex; align-items: flex-end; padding: 8px 11px; text-align: left;
+  transition: transform 0.15s;
+}
+.skin-tile:hover { transform: translateY(-1px); }
+.skin-tile::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.62)); }
+.skin-tile b { position: relative; z-index: 1; font-size: 12.5px; font-weight: 700; color: #fff; text-shadow: 0 1px 6px #000, 0 0 2px #000; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.skin-tile i { position: absolute; right: 9px; top: 9px; width: 16px; height: 16px; border-radius: 50%; z-index: 1; box-shadow: 0 0 10px currentColor; }
+.skin-tile.on { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--a1), 0 0 22px var(--atint-strong); }
+.skin-note { margin: 10px 2px 0; }
+
+/* ---- Hacker ---- */
+/* scan lines and darker corners over the falling bits */
+:root.skin-hacker {
+  --veil:
+    radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 45%, rgba(0, 3, 1, 0.78) 100%),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.2) 0, rgba(0, 0, 0, 0.2) 1px, transparent 1px, transparent 3px);
+}
+.skin.skin-hacker::after {
+  content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+  background: var(--veil);
+}
+:root.skin-hacker {
+  --glass: rgba(3, 13, 8, 0.74); --glass-strong: rgba(8, 26, 16, 0.9);
+  --hairline: rgba(77, 255, 156, 0.13); --input: rgba(77, 255, 156, 0.075);
+  --muted: rgba(170, 235, 195, 0.66); --faint: rgba(150, 225, 180, 0.36);
+}
+:root.skin-hacker .glass { box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6), 0 0 44px rgba(30, 220, 120, 0.07), inset 0 1px 0 var(--rim-low); }
+:root.skin-hacker .title { text-shadow: 0 0 22px rgba(77, 255, 156, 0.55), 0 0 2px rgba(77, 255, 156, 0.6); }
+:root.skin-hacker .section-title { font-family: Consolas, "SF Mono", Menlo, monospace; color: #4dff9c; letter-spacing: 1.2px; text-shadow: 0 0 10px rgba(77, 255, 156, 0.5); }
+:root.skin-hacker .section-title::before { content: "> "; opacity: 0.7; }
+:root.skin-hacker .section-title::after { content: "_"; margin-left: 3px; }
+:root.skin-hacker.moving .section-title::after { animation: skin-blink 1.1s steps(1) infinite; }
+@keyframes skin-blink { 50% { opacity: 0; } }
+:root.skin-hacker .kbd, :root.skin-hacker .s-sub { font-family: Consolas, "SF Mono", Menlo, monospace; font-size: 11.5px; }
+:root.skin-hacker .btn-primary, :root.skin-hacker .segment .thumb { box-shadow: 0 0 26px rgba(40, 240, 130, 0.45), 0 6px 18px rgba(20, 200, 100, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+:root.skin-hacker .nav-item.on { background: rgba(77, 255, 156, 0.1); box-shadow: inset 2px 0 0 #4dff9c, 0 0 24px rgba(40, 240, 130, 0.1); }
+
+/* ---- Deep space ---- */
+:root.skin-space {
+  --glass: rgba(16, 18, 46, 0.44); --glass-strong: rgba(34, 36, 78, 0.72);
+  --hairline: rgba(170, 185, 255, 0.14); --input: rgba(150, 170, 255, 0.1);
+  --muted: rgba(205, 212, 255, 0.68);
+}
+:root.skin-space .glass { box-shadow: 0 20px 70px rgba(2, 3, 20, 0.6), 0 0 60px rgba(110, 120, 255, 0.08), inset 0 1px 0 var(--rim-low); }
+:root.skin-space .title { background: linear-gradient(100deg, #fff 20%, #bfd0ff 60%, #e3b9ff); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+:root.skin-space .section-title { color: rgba(190, 205, 255, 0.8); }
+:root.skin-space .btn-primary, :root.skin-space .segment .thumb { box-shadow: 0 0 30px rgba(140, 150, 255, 0.5), 0 6px 18px rgba(150, 110, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6); }
+:root.skin-space .nav-item.on { background: rgba(150, 165, 255, 0.14); }
+/* moving: the sky drifts very slowly and two groups of stars pulse out of step */
+.skin.skin-space.live .skin-base { animation: skin-drift 46s ease-in-out var(--skin-t, 0s) infinite alternate; }
+.skin.skin-space.live .skin-twinkle.a { animation: skin-twinkle 2.3s ease-in-out var(--skin-t, 0s) infinite alternate; }
+.skin.skin-space.live .skin-twinkle.b { animation: skin-twinkle 3.4s ease-in-out var(--skin-t, 0s) infinite alternate; }
+@keyframes skin-drift { from { transform: scale(1.03); } to { transform: scale(1.16) translate(-3%, 2.4%); } }
+@keyframes skin-twinkle { from { opacity: 1; } to { opacity: 0.08; } }
+/* ...and now and then a shooting star crosses the sky */
+.skin-meteor {
+  position: absolute; width: 150px; height: 2px; border-radius: 2px; opacity: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(200, 220, 255, 0.9) 70%, #fff);
+  box-shadow: 0 0 10px rgba(170, 200, 255, 0.7);
+}
+.skin-meteor.a { top: 14%; left: 8%; transform: rotate(24deg); }
+.skin-meteor.b { top: 38%; left: 46%; transform: rotate(31deg); }
+.skin.skin-space.live .skin-meteor.a { animation: skin-meteor-a 11s linear var(--skin-t, 0s) infinite; }
+.skin.skin-space.live .skin-meteor.b { animation: skin-meteor-b 17s linear var(--skin-t, 0s) infinite; }
+@keyframes skin-meteor-a {
+  0% { transform: translate(0, 0) rotate(24deg); opacity: 0; }
+  1.5% { opacity: 1; }
+  9% { transform: translate(46vw, 20.5vw) rotate(24deg); opacity: 0; }
+  100% { transform: translate(46vw, 20.5vw) rotate(24deg); opacity: 0; }
+}
+@keyframes skin-meteor-b {
+  0% { transform: translate(0, 0) rotate(31deg); opacity: 0; }
+  1% { opacity: 1; }
+  6% { transform: translate(36vw, 21.6vw) rotate(31deg); opacity: 0; }
+  100% { transform: translate(36vw, 21.6vw) rotate(31deg); opacity: 0; }
+}
+
+/* ---- Rainbow ---- */
+/* The only special theme with a light look as well: it follows Light / Dark / Auto.
+   A veil over the colours, so they sit behind the window like a glow. */
+:root.skin-rainbow { --veil: radial-gradient(ellipse at center, rgba(7, 6, 11, 0.34) 0%, rgba(7, 6, 11, 0.5) 100%); }
+:root.skin-rainbow.light { --veil: radial-gradient(ellipse at center, rgba(246, 244, 250, 0.42) 0%, rgba(246, 244, 250, 0.2) 100%); }
+.skin.skin-rainbow::after {
+  content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+  background: var(--veil);
+}
+:root.skin-rainbow.dark {
+  --glass: rgba(16, 14, 22, 0.56); --glass-strong: rgba(34, 30, 44, 0.8);
+  --hairline: rgba(255, 255, 255, 0.11); --input: rgba(255, 255, 255, 0.08);
+}
+:root.skin-rainbow.dark .glass { box-shadow: 0 20px 70px rgba(0, 0, 0, 0.55), inset 0 1px 0 var(--rim-low); }
+/* the title is as wide as its words, so all seven colours run across the words themselves
+   (on a full-width title only the first two or three ever showed) */
+:root.skin-rainbow .title { width: -webkit-fit-content; width: fit-content; max-width: 100%; background: linear-gradient(105deg, #B39DFF 0%, #86C5FF 20%, #80DFBC 40%, #F3DC8C 58%, #FFBD88 74%, #FF9FAA 88%, #F4A7DA 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+/* (the title wears the same blend as the buttons; on a light window a shade deeper, so it can be read) */
+:root.skin-rainbow.light .title { background-image: linear-gradient(105deg, #9279F5 0%, #5AA8F2 20%, #47C49A 40%, #E2BC48 58%, #F59B58 74%, #F27C8E 88%, #E183C6 100%); }
+:root.skin-rainbow .btn-primary, :root.skin-rainbow .segment .thumb { box-shadow: 0 0 26px rgba(180, 160, 255, 0.35), 0 6px 18px rgba(255, 160, 170, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.6); }
+/* a switch is too small for seven colours (they turn to stripes): it shows the first three */
+:root.skin-rainbow .toggle .fill { background: linear-gradient(90deg, #B39DFF, #86C5FF 55%, #80DFBC); }
+/* ...and so do the other small round parts (the Generator's slider knob, the little badges) */
+:root.skin-rainbow .gen-length input[type=range]::-webkit-slider-thumb,
+:root.skin-rainbow .icon-pick-edit,
+:root.skin-rainbow .nav-item .badge,
+:root.skin-rainbow .check.on { background: linear-gradient(135deg, #B39DFF, #86C5FF 55%, #80DFBC); }
+/* moving: the colours drift sideways for ever (the picture's two halves are the same) */
+.skin.skin-rainbow.live .skin-base { animation: skin-slide 48s linear var(--skin-t, 0s) infinite; }
+@keyframes skin-slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ---- Gold vault ---- */
+:root.skin-gold {
+  --glass: rgba(15, 12, 7, 0.7); --glass-strong: rgba(34, 27, 14, 0.9);
+  --hairline: rgba(243, 214, 131, 0.15); --input: rgba(243, 214, 131, 0.07);
+  --muted: rgba(238, 222, 186, 0.66);
+}
+:root.skin-gold .glass { box-shadow: 0 20px 70px rgba(0, 0, 0, 0.65), 0 0 50px rgba(220, 170, 60, 0.06), inset 0 1px 0 var(--rim-low); }
+:root.skin-gold .title { background: linear-gradient(100deg, #fff3c4, #e9bf5c 40%, #a8781f 70%, #f5dc8e); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+:root.skin-gold .section-title { color: #d9b65e; letter-spacing: 2.6px; }
+:root.skin-gold .btn-primary, :root.skin-gold .segment .thumb { box-shadow: 0 0 26px rgba(233, 191, 92, 0.35), 0 6px 18px rgba(160, 110, 20, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.75), inset 0 -1px 0 rgba(90, 60, 5, 0.5); }
+:root.skin-gold .nav-item.on { background: rgba(243, 214, 131, 0.09); box-shadow: inset 0 0 0 1px rgba(243, 214, 131, 0.16); }
+/* moving: the dial turns steadily, the light behind it breathes, and a shine crosses now and then */
+.skin.skin-gold.live .skin-dial { animation: skin-turn 110s linear var(--skin-t, 0s) infinite; }
+/* a warm light behind the dial that slowly breathes */
+.skin-glow {
+  position: absolute; left: 80%; top: 30%; width: 70vmin; height: 70vmin; margin: -35vmin 0 0 -35vmin; border-radius: 50%; opacity: 0.35;
+  background: radial-gradient(closest-side, rgba(240, 190, 80, 0.3), rgba(240, 190, 80, 0));
+}
+.skin.skin-gold.live .skin-glow { animation: skin-breathe 7s ease-in-out var(--skin-t, 0s) infinite alternate; }
+@keyframes skin-breathe { from { opacity: 0.25; transform: scale(0.92); } to { opacity: 1; transform: scale(1.12); } }
+@keyframes skin-turn { to { transform: rotate(360deg); } }
+.skin-shine {
+  position: absolute; top: -50%; left: 0; width: 34%; height: 200%; opacity: 0;
+  background: linear-gradient(90deg, rgba(255, 230, 160, 0), rgba(255, 230, 160, 0.14), rgba(255, 230, 160, 0));
+  transform: translateX(-140%) rotate(24deg);
+}
+.skin.skin-gold.live .skin-shine { animation: skin-shine 8s ease-in-out var(--skin-t, 0s) infinite; }
+@keyframes skin-shine {
+  0%, 30% { transform: translateX(-140%) rotate(24deg); opacity: 0; }
+  36% { opacity: 1; }
+  95% { opacity: 1; }
+  100% { transform: translateX(420%) rotate(24deg); opacity: 0; }
+}
+
+/* No "reduced motion" rule here on purpose. Windows reports reduced motion whenever its
+   "Animation effects" setting is off, and that silently froze Deep space and Gold vault while
+   the falling bits (drawn in code) kept going. Moving glow is the one switch for all of it,
+   exactly like the normal glow. */
+
+/* the logo on the lock screen: the same mark as the sidebar */
+.lock-mark {
+  width: 62px; height: 62px; margin-bottom: 16px; flex: none;
+  background: var(--text);
+  -webkit-mask: var(--mark) center / contain no-repeat;
+  mask: var(--mark) center / contain no-repeat;
+  filter: drop-shadow(0 6px 16px var(--atint-strong));
+}
+/* the logo intro on the very first start (first-intro.tsx) */
+.lock-card.intro { animation: none; }
+.lock-card.intro-hidden { opacity: 0; }
+.lock-card.intro-nomark .lock-mark { opacity: 0; }
+.first-intro { position: fixed; inset: 0; z-index: 50; pointer-events: none; }
+.first-intro-mark, .first-intro-word, .first-intro-glow { position: absolute; left: 50%; top: calc(50% - 50px); }
+/* The text logo slides in behind a moving clip. A clip, a blur and a mask on one box made the
+   browser draw a thin line along the box's edge, so the moving box only clips and blurs and the
+   logo picture sits still inside it. Each picture also has empty room around it. */
+.first-intro-mark {
+  width: 150px; height: 150px; margin: -75px 0 0 -75px; opacity: 0;
+  background: var(--text);
+  -webkit-mask: var(--mark) center / 130px 130px no-repeat;
+  mask: var(--mark) center / 130px 130px no-repeat;
+}
+.first-intro-word { width: 300px; height: 60px; margin: 86px 0 0 -150px; opacity: 0; }
+.first-intro-word > i {
+  display: block; width: 100%; height: 100%;
+  background: var(--text);
+  -webkit-mask: var(--wordmark) center / auto 40px no-repeat;
+  mask: var(--wordmark) center / auto 40px no-repeat;
+}
+.first-intro-glow {
+  width: 340px; height: 340px; margin: -170px 0 0 -170px; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, var(--atint-strong) 0%, transparent 65%);
+}
+
+/* Older Macs (Safari 13) paint a shadow on a masked shape as a dark square behind it */
+:root.legacy .lock-mark { filter: none; }
+/* Older Macs (Safari 13) don't redraw a blurred glass panel when a special theme moves behind it,
+   so parts of the panel turn into stale squares. There the panels are solid tinted glass instead. */
+:root.legacy.skinned .glass {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: var(--glass-strong);
+}
+
+/* Settings → Appearance → Transparency off: solid panels, nothing shows through them.
+   Each panel keeps its own colour, laid over the page colour so it is fully opaque. */
+:root.solid .glass {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: linear-gradient(var(--glass), var(--glass)), var(--bg);
+}
+:root.solid .modal,
+:root.solid .toast,
+:root.solid .dropdown-menu { background: linear-gradient(var(--glass-strong), var(--glass-strong)), var(--bg); }
+:root.solid .scrim { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(10, 6, 20, 0.5); }
