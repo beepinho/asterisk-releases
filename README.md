@@ -43,11 +43,14 @@ Updates from inside Asterisk are checked automatically: each one is signed, and 
 - **Security check-up** — the Security tab finds leaked, reused, weak and old passwords. It works offline: the leaked check uses a list of the 100,000 passwords seen most often in data breaches, built into the app in scrambled form.
 - **Password history** — an account keeps the passwords it had before, so a change a website didn't accept can be undone.
 - **Documents** — keep recovery codes, scans, PDFs and photos (up to 20 MB each) in the same encrypted vault.
-- **USB stick** — Settings can erase a stick and install a self-contained copy of Asterisk plus your vault and documents on it. It stays up to date whenever the stick is plugged in, and the stick's app works on any computer with a browser, with no internet and nothing written to that computer. The stick gets its own icon, so you can tell it apart.
+- **Recently deleted** — a deleted account or document waits 30 days before it's gone for good, so it can be put back. You can switch this off in Settings.
+- **USB stick** — Settings can erase a stick and install a self-contained copy of Asterisk plus your vault and documents on it. Asterisk reads every file back to check it, then shows the steps to open it anywhere. It stays up to date whenever the stick is plugged in, and the stick's app works on any computer with a browser, with no internet and nothing written to that computer. The stick gets its own icon, so you can tell it apart.
 - **Emergency sheet** — every account on paper or as a PDF, for the day no screen works. Asks for your master password first.
 - **Backups** — an encrypted backup file you can restore on another computer with your master password. The Security tab reminds you when your last one is over 30 days old.
 - **Import and export** — bring your accounts in from another password manager (a CSV file saved by Chrome, Bitwarden, 1Password, KeePass and others), or save them as a CSV file to move elsewhere. You are never locked in. An exported file is not encrypted, and Asterisk says so before it saves one.
 - **Languages** — English, French, Portuguese, German and Spanish, following your computer.
+
+![Recently deleted](screenshots/recently-deleted.png)
 
 ![The Security tab](screenshots/security.png)
 
@@ -71,7 +74,7 @@ Updates from inside Asterisk are checked automatically: each one is signed, and 
 
 Nothing is completely safe. Asterisk can't protect you from a computer that already has a virus, from a weak or shared master password, or from an emergency sheet or an exported file left lying around. Its code has not yet been reviewed by an outside security firm.
 
-Light and dark, twelve colour themes and four special themes (Hacker, Deep space, Gold vault, Rainbow):
+Light and dark, twelve colour themes, your own colours, and four special themes (Hacker, Deep space, Gold vault, Rainbow). A short logo animation plays when Asterisk opens, and you can switch off the glass transparency in Settings if you prefer solid panels:
 
 | | |
 |---|---|
