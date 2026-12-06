@@ -43,9 +43,10 @@ Updates from inside Asterisk are checked automatically: each one is signed, and 
 - **Security check-up** — the Security tab finds leaked, reused, weak and old passwords. It works offline: the leaked check uses a list of the 100,000 passwords seen most often in data breaches, built into the app in scrambled form.
 - **Password history** — an account keeps the passwords it had before, so a change a website didn't accept can be undone.
 - **Documents** — keep recovery codes, scans, PDFs and photos (up to 20 MB each) in the same encrypted vault.
-- **USB stick** — Settings can erase a stick and install a self-contained copy of Asterisk plus your vault and documents on it. It stays up to date whenever the stick is plugged in, and the stick's app works on any computer with a browser, with no internet and nothing written to that computer.
+- **USB stick** — Settings can erase a stick and install a self-contained copy of Asterisk plus your vault and documents on it. It stays up to date whenever the stick is plugged in, and the stick's app works on any computer with a browser, with no internet and nothing written to that computer. The stick gets its own icon, so you can tell it apart.
 - **Emergency sheet** — every account on paper or as a PDF, for the day no screen works. Asks for your master password first.
 - **Backups** — an encrypted backup file you can restore on another computer with your master password. The Security tab reminds you when your last one is over 30 days old.
+- **Import and export** — bring your accounts in from another password manager (a CSV file saved by Chrome, Bitwarden, 1Password, KeePass and others), or save them as a CSV file to move elsewhere. You are never locked in. An exported file is not encrypted, and Asterisk says so before it saves one.
 - **Languages** — English, French, Portuguese, German and Spanish, following your computer.
 
 ![The Security tab](screenshots/security.png)
@@ -62,15 +63,19 @@ Updates from inside Asterisk are checked automatically: each one is signed, and 
 - Wrong master passwords make the next try wait longer; the clipboard is wiped shortly after you copy a password (and kept out of the Windows clipboard history); the vault locks itself when you're away, when the computer sleeps and when your USB stick is unplugged.
 - The window is hidden from screenshots, screen recording and screen sharing.
 - At start, Asterisk checks that its own program file hasn't been changed, and warns you before you type your master password if it has.
+- When the vault locks, the window starts afresh, so the memory your opened passwords sat in is handed back at once.
+- **This computer** on the Security tab shows whether your computer's own protection is switched on: antivirus and firewall on Windows; firewall, app checking and disk encryption on Mac. Asterisk doesn't look for viruses itself.
 - Optional extras on the Security tab: a **Key file on a USB stick** (unlocking then needs your master password and a small file on the stick), **Stronger lock** (each guess of the master password costs four times the memory), **Protected typing** (other apps can't read the master password while you type it), a **Panic key** that locks and hides Asterisk from any app, and **Show passwords only while held**.
 
-- Every version is tested automatically before it is built: vaults made by older versions must still open, wrong passwords must be refused, and backups must restore.
+- Every version is tested automatically before it is built: vaults made by older versions must still open, wrong passwords must be refused, backups must restore, and imported and exported accounts must come out right. The ready-made pieces Asterisk is built from are scanned for known security problems on every build.
 
-Nothing is completely safe. Asterisk can't protect you from a computer that already has a virus, from a weak or shared master password, or from an emergency sheet left lying around.
+Nothing is completely safe. Asterisk can't protect you from a computer that already has a virus, from a weak or shared master password, or from an emergency sheet or an exported file left lying around. Its code has not yet been reviewed by an outside security firm.
 
 Light and dark, twelve colour themes and four special themes (Hacker, Deep space, Gold vault, Rainbow):
 
-![Light theme](screenshots/light.png)
+| | |
+|---|---|
+| ![Light theme](screenshots/light.png) | ![Rainbow theme](screenshots/rainbow.png) |
 
 ## Privacy
 
